@@ -60,6 +60,10 @@
             <td><b>Chef Name</b></td>
             <td th:text="${chef.getFirstName()+' '+chef.getLastName()}"></td>
         </tr>
+        <h3> Chef List</h3>
+        <ul>
+            <li th:each="chef :${chef}" th:text="|${chef.getFirstName()} ${chef.getLastName()}|"></li>
+        </ul>
     </table>
 </aside>
 </body>

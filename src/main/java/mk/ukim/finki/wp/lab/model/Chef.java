@@ -8,11 +8,11 @@ import java.util.List;
 @Data
 @Getter
 public class Chef {
-    int id;
-    String firstName;
-    String lastName;
-    String bio;
-    List<Dish> dishes;
+     int id;
+     String firstName;
+     String lastName;
+     String bio;
+     List<Dish> dishes;
 
     public Chef(int id, String firstName, String lastName, String bio, List<Dish> dishes) {
         this.id = id;
