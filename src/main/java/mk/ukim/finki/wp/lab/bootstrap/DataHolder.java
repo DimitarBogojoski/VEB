@@ -13,11 +13,11 @@ public class DataHolder {
     public static List<Dish> dishes = new ArrayList<>();
     @PostConstruct
     public void init(){
-        dishes.add(new Dish("Russian salad","1","Macedonia",30));
-        dishes.add(new Dish("Spaghetti carbonara","2","Italy",30));
-        dishes.add(new Dish("Susi","3","Japan",45));
-        dishes.add(new Dish("Taco","4","Mexico",25));
-        dishes.add(new Dish("Chicken fingers","5","American",15));
+        dishes.add(new Dish("Russian salad","1","Macedonia",30,1L));
+        dishes.add(new Dish("Spaghetti carbonara","2","Italy",30,2L));
+        dishes.add(new Dish("Susi","3","Japan",45,3L));
+        dishes.add(new Dish("Taco","4","Mexico",25,4L));
+        dishes.add(new Dish("Chicken fingers","5","American",15,5L));
 
         chefs.add(new Chef(1,"Filip","Rusev","Zravo, jas sum od gradot radisani i vozam opel zemen na staro. :)",new ArrayList<>(List.of(dishes.get(0),dishes.get(2)))));
         chefs.add(new Chef(2,"Milan","Bornarov","Zdravo, jas sum programer no zaluben sum vo gotvenje",new ArrayList<>(List.of(dishes.get(1),dishes.get(3)))));

@@ -7,5 +7,8 @@ import java.util.Optional;
 
 public interface DishRepository {
     List<Dish> findAll();
-    Optional <Dish> findByDishId(String dishId);
+    Dish findByDishId(String dishId);
+    Optional<Dish> findById(Long id);
+    Dish save(Dish dish);
+    void deleteById(Long id);
 }

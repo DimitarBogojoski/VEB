@@ -32,7 +32,7 @@ private final DishRepository dishRepository;
     @Override
     public Chef addDishToChef(Long chefId, String dishId) {
         Chef chef = findById(chefId);
-        Dish dish=dishRepository.findByDishId(dishId).orElseThrow(()->new RuntimeException("Dish not found with id"+dishId));
+        Dish dish=dishRepository.findByDishId(dishId);
         chef.getDishes().add(dish);
         return chefRepository.save(chef);
     }
