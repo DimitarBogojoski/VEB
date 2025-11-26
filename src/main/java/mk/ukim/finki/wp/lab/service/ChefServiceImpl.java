@@ -26,7 +26,7 @@ private final DishRepository dishRepository;
 
     @Override
     public Chef findById(Long id) {
-        return chefRepository.findById(id).orElse(null);
+        return chefRepository.findById(id).orElseThrow(()-> new RuntimeException("Chef Not Found"));
     }
 
     @Override

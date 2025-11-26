@@ -1,10 +1,12 @@
 package mk.ukim.finki.wp.lab.model;
 
 import lombok.Data;
-import lombok.Getter;
+import lombok.EqualsAndHashCode;
+
 @Data
-@Getter
+@EqualsAndHashCode(onlyExplicitlyIncluded = true)
 public class Dish {
+    @EqualsAndHashCode.Include
     String dishId;
     String name;
     String cuisine;

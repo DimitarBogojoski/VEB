@@ -12,7 +12,7 @@ import java.util.Random;
 public class DishServiceImpl implements DishService
 {
     private final DishRepository dishRepository;
-    private static Long idCounter = 1L;
+    private static Long idCounter = 6L;
     public DishServiceImpl(DishRepository dishRepository) {
         this.dishRepository = dishRepository;
     }
