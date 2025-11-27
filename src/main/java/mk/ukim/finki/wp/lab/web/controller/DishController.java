@@ -29,13 +29,13 @@ public class DishController {
 
     @PostMapping("/dishes/add")
     public String saveDish(@RequestParam String dishId, @RequestParam String name, @RequestParam String cuisine, @RequestParam int preparationTime){
-        dishService.create(dishId,name,cuisine,preparationTime);
+        dishService.create(dishId,name,cuisine,preparationTime,0);
         return "redirect:/dishes";
     }
 
     @PostMapping("/dishes/edit/{id}")
-    public String editDish(@PathVariable Long id, @RequestParam String dishId, @RequestParam String name, @RequestParam String cuisine, @RequestParam int preparationTime){
-        dishService.update(id,dishId,name,cuisine,preparationTime);
+    public String editDish(@PathVariable Long id, @RequestParam String dishId, @RequestParam String name, @RequestParam String cuisine, @RequestParam int preparationTime,@RequestParam int like){
+        dishService.update(id,dishId,name,cuisine,preparationTime,like);
         return "redirect:/dishes";
     }
 
@@ -54,6 +54,12 @@ public class DishController {
         } catch (RuntimeException e) {
             return "redirect:/dishes?error=DishNotFound";
         }
+    }
+
+    @GetMapping("/dishes/like/{id}")
+    public String AddLike(@PathVariable Long id, Model model){
+        dishService.addLike(id);
+        return "redirect:/dishes";
     }
 
     @GetMapping("/dishes/dish-form")

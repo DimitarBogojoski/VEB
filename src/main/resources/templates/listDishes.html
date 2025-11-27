@@ -46,6 +46,7 @@
         <th>Name</th>
         <th>Cuisine</th>
         <th>Preparation Time</th>
+        <th>Likes</th>
         <th>Actions</th>
     </tr>
     </thead>
@@ -56,6 +57,7 @@
         <td th:text="${dish.name}"></td>
         <td th:text="${dish.cuisine}"></td>
         <td th:text="${dish.preparationTime}"></td>
+        <td th:text="${dish.like}"></td>
 
         <td>
             <!-- Edit -->
@@ -66,6 +68,10 @@
             <!-- Delete -->
             <a th:href="@{'/dishes/delete/' + ${dish.id}}">
                 <button>Delete</button>
+            </a>
+            <!--LIKE-->
+            <a th:href="@{'/dishes/like/' + ${dish.id}}">
+                <button>Like</button>
             </a>
         </td>
     </tr>

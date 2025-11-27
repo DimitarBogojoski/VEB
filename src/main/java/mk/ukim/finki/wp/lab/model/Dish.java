@@ -12,12 +12,18 @@ public class Dish {
     String cuisine;
     int preparationTime;
     private Long id;
+    int like;
 
-    public Dish(String name, String dishId, String cuisine, int preparationTime, Long id) {
+    public Dish(String name, String dishId, String cuisine, int preparationTime, Long id,int like) {
         this.name = name;
         this.dishId = dishId;
         this.cuisine = cuisine;
         this.preparationTime = preparationTime;
         this.id = id;
+        this.like=like;
+    }
+
+    public void ADDLIKE(){
+        like=like+1;
     }
 }

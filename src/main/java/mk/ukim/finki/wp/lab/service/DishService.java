@@ -8,7 +8,8 @@ public interface DishService {
     List<Dish> listDishes();
     Dish findByDishId(String dishId);
     Dish findById(Long id);
-    Dish create(String dishId, String name, String cuisine, int preparationTime);
-    Dish update(Long id, String dishId, String name, String cuisine, int preparationTime);
+    Dish create(String dishId, String name, String cuisine, int preparationTime,int like);
+    Dish update(Long id, String dishId, String name, String cuisine, int preparationTime,int like);
     void delete(Long id);
+    void addLike(Long id);
 }

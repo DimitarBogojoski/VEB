@@ -32,4 +32,11 @@ public class InMemoryDishRepository implements DishRepository{
     public void deleteById(Long id){
         DataHolder.dishes.removeIf(d -> d.getId().equals(id));
     }
+
+//    @Override
+//    public void addlike(Long id){
+//        Dish dish=DataHolder.dishes.stream().filter(d -> d.getId().equals(id)).findFirst().orElse(null);
+//
+//    }
+
 }

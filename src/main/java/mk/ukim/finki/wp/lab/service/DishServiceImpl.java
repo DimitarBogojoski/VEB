@@ -34,19 +34,25 @@ public class DishServiceImpl implements DishService
     }
 
     @Override
-    public Dish create(String dishId, String name, String cuisine, int preparationTime){
-        return dishRepository.save(new Dish(name,dishId,cuisine,preparationTime,idCounter++));
+    public Dish create(String dishId, String name, String cuisine, int preparationTime,int like){
+        return dishRepository.save(new Dish(name,dishId,cuisine,preparationTime,idCounter++,like));
     }
 
     @Override
-    public Dish update(Long id, String dishId, String name, String cuisine, int preparationTime){
+    public Dish update(Long id, String dishId, String name, String cuisine, int preparationTime,int like){
         dishRepository.deleteById(id);
-        Dish d=new Dish(name,dishId,cuisine,preparationTime,id);
+        Dish d=new Dish(name,dishId,cuisine,preparationTime,id,like);
         return dishRepository.save(d);
     }
 
     @Override
     public void delete(Long id){
         dishRepository.deleteById(id);
+    }
+
+    @Override
+    public void addLike(Long id){
+        Dish d=dishRepository.findById(id).orElseThrow(() -> new RuntimeException("Dish not found"));
+        d.ADDLIKE();
     }
 }
