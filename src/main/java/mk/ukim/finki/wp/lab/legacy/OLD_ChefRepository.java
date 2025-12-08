@@ -1,12 +1,11 @@
-package mk.ukim.finki.wp.lab.repository;
+package mk.ukim.finki.wp.lab.legacy;
 
 import mk.ukim.finki.wp.lab.model.Chef;
-import org.springframework.stereotype.Repository;
 
 import java.util.List;
 import java.util.Optional;
 
-public interface ChefRepository {
+public interface OLD_ChefRepository {
     List<Chef> findAll();
     Optional<Chef> findById(Long id);
     Chef save(Chef chef);

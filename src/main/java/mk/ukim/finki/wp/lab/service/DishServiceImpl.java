@@ -5,18 +5,15 @@ import mk.ukim.finki.wp.lab.repository.DishRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
-import java.util.Optional;
-import java.util.Random;
 
 @Service
-public class DishServiceImpl implements DishService
-{
+public class DishServiceImpl implements DishService {
+
     private final DishRepository dishRepository;
-    private static Long idCounter = 6L;
+
     public DishServiceImpl(DishRepository dishRepository) {
         this.dishRepository = dishRepository;
     }
-
 
     @Override
     public List<Dish> listDishes() {
@@ -29,24 +26,32 @@ public class DishServiceImpl implements DishService
     }
 
     @Override
-    public Dish findById(Long id){
-        return dishRepository.findById(id).orElseThrow(() -> new RuntimeException("Dish not found"));
+    public Dish findById(Long id) {
+        return dishRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Dish not found: " + id));
     }
 
     @Override
-    public Dish create(String dishId, String name, String cuisine, int preparationTime){
-        return dishRepository.save(new Dish(name,dishId,cuisine,preparationTime,idCounter++));
+    public Dish create(String dishId, String name, String cuisine, int preparationTime) {
+        Dish dish = new Dish(name, dishId, cuisine, preparationTime);
+        return dishRepository.save(dish);
     }
 
     @Override
-    public Dish update(Long id, String dishId, String name, String cuisine, int preparationTime){
-        dishRepository.deleteById(id);
-        Dish d=new Dish(name,dishId,cuisine,preparationTime,id);
-        return dishRepository.save(d);
+    public Dish update(Long id, String dishId, String name, String cuisine, int preparationTime) {
+        Dish dish = dishRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Dish not found: " + id));
+
+        dish.setDishId(dishId);
+        dish.setName(name);
+        dish.setCuisine(cuisine);
+        dish.setPreparationTime(preparationTime);
+
+        return dishRepository.save(dish);
     }
 
     @Override
-    public void delete(Long id){
+    public void delete(Long id) {
         dishRepository.deleteById(id);
     }
 }

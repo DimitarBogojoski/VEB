@@ -62,6 +62,21 @@
            th:value="${dish != null} ? ${dish.preparationTime} : ''"
            required />
 
+    <!-- Chef dropdown -->
+    <label for="chefId">Chef:</label>
+    <select id="chefId" name="chefId" required>
+        <option value="" disabled
+                th:selected="${dish == null or dish.chef == null}">
+            -- Select chef --
+        </option>
+
+        <option th:each="chef : ${chefs}"
+                th:value="${chef.id}"
+                th:text="${chef.firstName + ' ' + chef.lastName}"
+                th:selected="${dish != null and dish.chef != null and chef.id == dish.chef.id}">
+        </option>
+    </select>
+
     <!-- Submit button -->
     <button type="submit"
             th:text="${dish != null} ? 'Update Dish' : 'Add Dish'"></button>

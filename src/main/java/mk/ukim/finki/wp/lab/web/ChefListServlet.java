@@ -34,6 +34,7 @@ public class ChefListServlet extends HttpServlet {
         IWebExchange webExchange= JakartaServletWebApplication.buildApplication(getServletContext()).buildExchange(req,resp);
         WebContext context = new WebContext(webExchange);
         List<Chef> chefs = chefService.listChefs();
+        context.setVariable("chefs", chefs);
         req.setAttribute("chefs", chefs);
         resp.setContentType("text/html");
         templateEngine.process("listChefs", context, resp.getWriter());
