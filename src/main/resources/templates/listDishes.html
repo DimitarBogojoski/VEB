@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <head>
     <meta charset="UTF-8">
     <title>List of Dishes</title>
@@ -33,9 +34,11 @@
 </div>
 
 <!-- Add new dish button -->
-<a href="/dishes/dish-form">
-    <button>Add New Dish</button>
-</a>
+<div sec:authorize="hasRole('ADMIN')">
+    <a href="/dishes/dish-form">
+        <button>Add New Dish</button>
+    </a>
+</div>
 
 <br/><br/>
 
@@ -58,15 +61,17 @@
         <td th:text="${dish.preparationTime}"></td>
 
         <td>
+            <div sec:authorize="hasRole('ADMIN')">
             <!-- Edit -->
-            <a th:href="@{'/dishes/dish-form/' + ${dish.id}}">
-                <button>Edit</button>
-            </a>
+                <a th:href="@{'/dishes/dish-form/' + ${dish.id}}">
+                    <button>Edit</button>
+                </a>
 
             <!-- Delete -->
-            <a th:href="@{'/dishes/delete/' + ${dish.id}}">
-                <button>Delete</button>
-            </a>
+                <a th:href="@{'/dishes/delete/' + ${dish.id}}">
+                    <button>Delete</button>
+                </a>
+            </div>
         </td>
     </tr>
     </tbody>
